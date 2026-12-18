@@ -298,7 +298,7 @@ Deno.serve(async (req: Request) => {
           const item = message as Record<string, unknown>;
           const from = typeof item.from === "string" ? item.from : "";
           const messageId = typeof item.id === "string" ? item.id : "";
-          if (!/^\d{5,20}$/.test(from) || !/^wamid\.[A-Za-z0-9_-]{8,200}$/.test(messageId)) continue;
+          if (!/^[A-Za-z0-9._:-]{1,128}$/.test(from) || !/^wamid\.[A-Za-z0-9_+=\/-]{8,240}$/.test(messageId)) continue;
           const text = messageText(item);
           if (!text) continue;
           await saveInboundMessage(admin, {
